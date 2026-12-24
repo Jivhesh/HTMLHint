@@ -23,6 +23,12 @@ export default {
         hasH1InBody = true
         currentH1Event = event
         h1IsEmpty = true // Assume empty until we find content
+      } else if (currentH1Event && h1IsEmpty) {
+        // The text alternative of an image or icon is content, too
+        const mapAttrs = parser.getMapAttrs(event.attrs)
+        const name =
+          (tagName === 'img' && mapAttrs['alt']) || mapAttrs['aria-label'] || ''
+        h1IsEmpty = name.trim() === ''
       }
     }
 
