@@ -670,4 +670,20 @@ describe('HTMLParser: Case parse', () => {
     })
     parser.parse('<img src="aaa" alt= />')
   })
+
+  it('getMapAttrs should also map attributes by their lowercase name', () => {
+    const parser = new HTMLParser()
+    let mapAttrs
+    parser.addListener('tagstart', (event) => {
+      mapAttrs = parser.getMapAttrs(event.attrs)
+    })
+    parser.parse('<svg viewBox="0 0 8 8" ID="icon" hidden>')
+    expect(mapAttrs).toEqual({
+      viewBox: '0 0 8 8',
+      viewbox: '0 0 8 8',
+      ID: 'icon',
+      id: 'icon',
+      hidden: '',
+    })
+  })
 })

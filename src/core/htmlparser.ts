@@ -320,6 +320,8 @@ export default class HTMLParser {
     for (let i = 0, l = arrAttrs.length; i < l; i++) {
       attr = arrAttrs[i]
       mapAttrs[attr.name] = attr.value
+      // HTML attribute names are case-insensitive
+      mapAttrs[attr.name.toLowerCase()] = attr.value
     }
 
     return mapAttrs

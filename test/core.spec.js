@@ -219,4 +219,37 @@ describe('Core', () => {
     const messages = HTMLHint.verify('<img src="a.png">')
     expect(messages.filter((m) => m.rule.id === 'alt-require').length).toBe(0)
   })
+
+  it.each([
+    ['alt-require', '<img ALT="a">'],
+    ['button-type-require', '<button TYPE="button">a</button>'],
+    ['form-method-require', '<form METHOD="post"></form>'],
+    ['frame-title-require', '<iframe TITLE="a"></iframe>'],
+    ['head-script-disabled', '<head><script TYPE="a"></script></head>'],
+    ['html-lang-require', '<html LANG="en"></html>'],
+    ['input-requires-label', '<label FOR="a">a</label><input ID="a">'],
+    [
+      'link-rel-canonical-require',
+      '<head><link REL="canonical" HREF="a"></head>',
+    ],
+    ['meta-charset-require', '<head><meta CHARSET="utf-8"></head>'],
+    [
+      'meta-description-require',
+      '<head><meta NAME="description" CONTENT="a"></head>',
+    ],
+    [
+      'meta-viewport-require',
+      '<head><meta NAME="viewport" CONTENT="a"></head>',
+    ],
+  ])('%s should ignore the case of attribute names', (rule, code) => {
+    expect(HTMLHint.verify(code, { [rule]: true })).toEqual([])
+    const lowerCase = code.toLowerCase()
+    expect(HTMLHint.verify(lowerCase, { [rule]: true })).toEqual([])
+  })
+
+  it('href-abs-or-rel should ignore the case of attribute names', () => {
+    const code = '<a HREF="https://example.com/">a</a>'
+    const messages = HTMLHint.verify(code, { 'href-abs-or-rel': 'rel' })
+    expect(messages.length).toBe(1)
+  })
 })
